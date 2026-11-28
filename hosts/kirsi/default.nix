@@ -87,7 +87,6 @@
 
   services = {
     tailscale.enable = true;
-    mullvad-vpn.enable = true;
     userborn.enable = true;
     pipewire.enable = true;
     kanata.enable = true;
