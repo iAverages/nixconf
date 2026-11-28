@@ -36,6 +36,7 @@ in {
       prismlauncher
       (callPackage ./inkdrop.nix {})
       inputs.visual-diff.packages.${system}.default
+      inputs.clip-manager.packages.${system}.default
       inputs.llm-agents.packages.${system}.claude-desktop
 
       # refused to open on wayland, use x11 for now

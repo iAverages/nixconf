@@ -168,5 +168,9 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     luciole.url = "github:noctalia-dev/luciole";
+    clip-manager = {
+      url = "git+https://git.kirsi.dev/SLOP/clip-manager";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 }

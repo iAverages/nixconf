@@ -91,6 +91,26 @@
         "type": "github"
       }
     },
+    "clip-manager": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1795876324,
+        "narHash": "sha256-C2qJiJic05guovr0/vfvhE8gffDB2FWSa6ibFEiu/bc=",
+        "ref": "refs/heads/main",
+        "rev": "20cf9867ea77498ec52e5669f81b1723f2035fef",
+        "revCount": 4,
+        "type": "git",
+        "url": "https://git.kirsi.dev/SLOP/clip-manager"
+      },
+      "original": {
+        "type": "git",
+        "url": "https://git.kirsi.dev/SLOP/clip-manager"
+      }
+    },
     "comin": {
       "inputs": {
         "flake-compat": "flake-compat",
@@ -1059,6 +1079,7 @@
     "root": {
       "inputs": {
         "abembed": "abembed",
+        "clip-manager": "clip-manager",
         "comin": "comin",
         "disko": "disko",
         "flake-utils": "flake-utils_2",
