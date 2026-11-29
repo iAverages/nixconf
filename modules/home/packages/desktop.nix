@@ -26,6 +26,7 @@ in {
       sleek
       yaak
       qview
+      appimage-run
       mpv
       # for fastfetch image preview
       kitty
