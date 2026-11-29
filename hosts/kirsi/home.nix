@@ -87,15 +87,17 @@
         hyprland.workspaces = [1] ++ builtins.genList (i: i + 11) 10;
       };
       "DP-2" = {
-        res = "1920x1080";
+        res = "2560x1440";
         hertz = "240";
         pos = "1920x0";
+        bitdepth = 10;
+        cm = "auto";
         hyprland.workspaces = builtins.genList (i: i + 3) 8;
       };
       "DP-1" = {
         res = "1920x1080";
         hertz = "60";
-        pos = "3840x0";
+        pos = "4480x0";
         transform = 3;
         hyprland.workspaces = [2] ++ builtins.genList (i: i + 21) 9;
       };

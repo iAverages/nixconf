@@ -42,9 +42,7 @@
         position = pos;
         inherit scale;
       }
-      // lib.optionalAttrs (cfg ? transform) {
-        inherit (cfg) transform;
-      };
+      // builtins.removeAttrs cfg ["res" "hertz" "pos" "scale" "hyprland"];
   in
     builtins.attrValues (builtins.mapAttrs formatMonitor monitors);
 
