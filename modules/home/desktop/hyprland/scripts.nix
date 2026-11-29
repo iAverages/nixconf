@@ -1,7 +1,11 @@
 {
   pkgs,
   tokenFile,
-}: {
+}: let
+  screenshot-main = pkgs.writeShellScriptBin "screenshot-main" ''
+    exec ${screenshot}/bin/screenshot -o DP-2
+  '';
+
   screenshot = pkgs.writeShellScriptBin "screenshot" ''
     #!/usr/bin/env bash
 
@@ -14,7 +18,10 @@
     AUTH_TOKEN=$(cat "$TOKEN_FILE")
     RANDOM_NAME=$(tr -dc 'a-zA-Z0-9' </dev/urandom | head -c 6)
     SCREENSHOT_PATH="/tmp/$RANDOM_NAME.png"
-    ${pkgs.grim}/bin/grim -g "$(${pkgs.slurp}/bin/slurp)" "$SCREENSHOT_PATH"
+    if [ $# -eq 0 ]; then
+      set -- -g "$(${pkgs.slurp}/bin/slurp)"
+    fi
+    ${pkgs.grim}/bin/grim "$@" "$SCREENSHOT_PATH"
 
     if [ ! -f "$SCREENSHOT_PATH" ]; then
       ${pkgs.libnotify}/bin/notify-send "Screenshot Upload" "Screenshot failed!" -u critical
@@ -46,6 +53,8 @@
 
     rm "$SCREENSHOT_PATH"
   '';
+in {
+  inherit screenshot-main screenshot;
 
   screenrecord = pkgs.writeShellScriptBin "screenrecord" ''
     #!/usr/bin/env bash

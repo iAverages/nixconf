@@ -7,6 +7,7 @@
     username = "dan";
     homeDirectory = "/home/dan";
     stateVersion = "24.05";
+    packages = [pkgs.deadlock-mod-manager-cef];
   };
 
   sops = {
@@ -80,9 +81,9 @@
       }
     ];
     monitors = {
-      "HDMI-A-1" = {
+      "DP-3" = {
         res = "1920x1080";
-        hertz = "60";
+        hertz = "240";
         pos = "0x0";
         hyprland.workspaces = [1] ++ builtins.genList (i: i + 11) 10;
       };
@@ -103,6 +104,8 @@
       };
     };
   };
+
+  wayland.windowManager.hyprland.settings.config.render.cm_auto_hdr = 1;
 
   packages = {
     cli.enable = true;

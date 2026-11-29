@@ -82,9 +82,6 @@
   modKey = suffix: lua "mainMod .. \" + ${suffix}\"";
   execCmd = command: "hl.dsp.exec_cmd(${toLua command})";
 
-  wlCopy = lib.getExe' pkgs.wl-clipboard "wl-copy";
-  regionScreenshotCommand = "${lib.getExe pkgs.grim} -g \"$(${lib.getExe pkgs.slurp})\" - | ${wlCopy}";
-
   generateWorkspaceBinds = {
     modifier ? "",
     action ? "focus",
@@ -126,6 +123,8 @@ in {
   };
 
   config = lib.mkIf cfg.enable {
+    home.packages = [scripts.screenshot-main];
+
     wayland.windowManager.hyprland = {
       enable = true;
       systemd.enable = false;
@@ -203,6 +202,11 @@ in {
               name = "games-allow-tearing";
               match.class = "^(steam_app_.*|gamescope)$";
               immediate = true;
+            }
+            {
+              name = "steam-app-1422450-fullscreen";
+              match.class = "^(steam_app_1422450)$";
+              fullscreen = true;
             }
           ];
 
@@ -366,7 +370,6 @@ in {
             (mkBind (modKey "mouse_up") ''hl.dsp.focus({ workspace = "e-1" })'')
 
             (mkBind (modKey "SHIFT + a") (execCmd (lib.getExe scripts.screenshot)))
-            (mkBind "CTRL + SHIFT + a" (execCmd regionScreenshotCommand))
 
             (mkBind (modKey "SHIFT + e") (execCmd (lib.getExe scripts.screenrecord)))
           ]
