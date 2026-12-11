@@ -11,13 +11,13 @@ in {
       nerd-fonts.jetbrains-mono
       inter
       noto-fonts
-      noto-fonts-cjk-sans
+      noto-fonts-cjk-sans-static
       noto-fonts-color-emoji
     ];
 
     fonts.fontconfig.defaultFonts = {
-      serif = ["Noto Serif" "Noto Serif CJK SC"];
-      sansSerif = ["Inter" "Noto Sans" "Noto Sans CJK SC"];
+      serif = ["Noto Serif" "Noto Serif CJK JP"];
+      sansSerif = ["Inter" "Noto Sans" "Noto Sans CJK JP"];
       monospace = ["JetBrainsMono Nerd Font" "Noto Sans Mono"];
       emoji = ["Noto Color Emoji"];
     };
