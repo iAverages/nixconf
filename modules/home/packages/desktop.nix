@@ -36,6 +36,7 @@ in {
       networkmanagerapplet
       prismlauncher
       (callPackage ./inkdrop.nix {})
+      (callPackage ./discord-phoenix.nix {})
       inputs.visual-diff.packages.${system}.default
       inputs.clip-manager.packages.${system}.default
       inputs.llm-agents.packages.${system}.claude-desktop
