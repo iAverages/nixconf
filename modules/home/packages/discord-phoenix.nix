@@ -96,5 +96,6 @@ in
     ln -s ${desktopItem}/share $out/share
     makeWrapper $out/opt/bin/discord-phoenix $out/bin/discord-phoenix \
       --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath libs}:/run/opengl-driver/lib \
-      --set GST_PLUGIN_SYSTEM_PATH_1_0 ${lib.makeSearchPathOutput "lib" "lib/gstreamer-1.0" gst}
+      --set GST_PLUGIN_SYSTEM_PATH_1_0 ${lib.makeSearchPathOutput "lib" "lib/gstreamer-1.0" gst} \
+      --set-default GST_VA_ALL_DRIVERS 1
   ''
