@@ -36,10 +36,10 @@
   vulkan-loader,
   wayland,
 }: let
-  version = "2.0.101497";
+  version = "2.0.101991";
   src = fetchurl {
     url = "https://development.dl2.discordapp.net/distro/phoenix/development/linux/x64/${version}/full.distro";
-    sha256 = "sha256-Eh3GjdHOOxEGz2QMD6GmAACh7ajHamnlWyVaWUVN7sQ=";
+    sha256 = "sha256-n2HrJ7Zlss2yLXfChvYgQcGmA6N7Z4Vl5R6djZXx4UE=";
   };
 
   gst = with gst_all_1; [gstreamer gst-plugins-base gst-plugins-good gst-plugins-bad gst-libav];
