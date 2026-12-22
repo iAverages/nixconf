@@ -98,11 +98,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795876324,
-        "narHash": "sha256-C2qJiJic05guovr0/vfvhE8gffDB2FWSa6ibFEiu/bc=",
+        "lastModified": 1797907076,
+        "narHash": "sha256-L/G8hkGGM31hQ4xiOl6Agl6e7mCpeguCyWNthZ1tJhU=",
         "ref": "refs/heads/main",
-        "rev": "20cf9867ea77498ec52e5669f81b1723f2035fef",
-        "revCount": 4,
+        "rev": "29e105a2bc2347d525a1d31166ea09cffab57cce",
+        "revCount": 9,
         "type": "git",
         "url": "https://git.kirsi.dev/SLOP/clip-manager"
       },
